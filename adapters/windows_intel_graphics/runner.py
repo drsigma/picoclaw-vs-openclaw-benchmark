@@ -555,6 +555,16 @@ def run_single_session(args: argparse.Namespace, session_suffix: str) -> IntelPa
         with open(os.path.join(cp_dir, cp_name), "w", encoding="utf-8") as cf:
             json.dump(cp, cf, indent=2)
 
+    def _recycle_server(reason: str) -> None:
+        """Cleanly restart llama-server to reclaim multi-day working-set/heap growth and soak thermals."""
+        print(f"\n[SERVER-RECYCLE] Restarting llama-server ({reason}) to reclaim RAM and stabilize thermals...", flush=True)
+        server.stop()
+        cleanup_orphan_processes(target_names=("llama-server.exe",), port_to_check=8080)
+        time.sleep(5.0)
+        new_pid = server.start()
+        monitor.set_server_pid(new_pid)
+        print(f"[SERVER] llama-server PID={new_pid} healthy on 127.0.0.1:8080 ({server.server_flags})", flush=True)
+
     try:
         invert = getattr(args, "invert_blocks", False)
         planned_stages = [s for s in reversed(stages) if s != "ANALYZE"] + (["ANALYZE"] if "ANALYZE" in stages else []) if invert else stages
@@ -579,6 +589,8 @@ def run_single_session(args: argparse.Namespace, session_suffix: str) -> IntelPa
                     if (ak, wl, rep, False) not in done_b:
                         _run_one(ak, wl, rep, False, "B_warm", True, out_b)
                 _emit_checkpoint("B_warm", wl, ak, out_b)
+            if any(s in planned_stages for s in ("TOOLRAG", "A")):
+                _recycle_server("post-STAGE-B")
 
         # Stage TOOLRAG: Full vs Minimal vs Tool-RAG in the same session (W2)
         if "TOOLRAG" in planned_stages:
@@ -606,6 +618,8 @@ def run_single_session(args: argparse.Namespace, session_suffix: str) -> IntelPa
                             if (reg_name, ak, wl, rep, False) not in done_tr:
                                 _run_one(ak, wl, rep, False, reg_name, cache_flag, out_tr)
                         _emit_checkpoint(reg_name, wl, ak, out_tr)
+            if "A" in planned_stages:
+                _recycle_server("post-STAGE-TOOLRAG")
 
         # Stage A: Cold Prefill (randomized block interleaving)
         if "A" in planned_stages:
@@ -628,6 +642,8 @@ def run_single_session(args: argparse.Namespace, session_suffix: str) -> IntelPa
                 for ak, wl in block:
                     if (ak, wl, rep, False) not in done_a:
                         _run_one(ak, wl, rep, False, "A_cold", False, out_a)
+                if rep % 5 == 0 and rep < args.reps:
+                    _recycle_server(f"STAGE-A-rep-{rep}")
             for ak, wl in conds:
                 _emit_checkpoint("A_cold", wl, ak, out_a)
     finally:

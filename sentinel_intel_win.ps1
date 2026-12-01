@@ -337,8 +337,13 @@ print('PHASE2_CONTRACTS_OK W2=(2177,7091,917,30) W5=(full_prompt_and_schema_no_m
         $OrigPowerQuery
     ) | Set-Content -Path (Join-Path $RunRoot "power_and_services_pre.txt") -Encoding UTF8
 
-    Write-Heartbeat "Applying reversible anti-sleep, anti-screen-lock, and Windows Update pause..."
+    Write-Heartbeat "Applying reversible anti-sleep, anti-screen-lock, anti-crash (99% max CPU / ASPM off), and Windows Update pause..."
     Assert-SystemAwake
+    powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>$null
+    # Reversible Haswell AVX2 thermal/VRM stability guard: cap PROCTHROTTLEMAX at 99% (disables aggressive
+    # 4.4 GHz AVX2 Turbo voltage spikes while holding ~3.9-4.0 GHz base clock) and disable PCIe ASPM power saving.
+    powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PROCESSOR PROCTHROTTLEMAX 99 2>$null
+    powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PCIEXPRESS ASPM 0 2>$null
     powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>$null
     powercfg /change standby-timeout-ac 0 2>$null
     powercfg /change standby-timeout-dc 0 2>$null
@@ -665,8 +670,9 @@ print('TOST_OK', res['regime_b_warm_tost']['t_task_equivalent_cells'], res['regi
         } catch {}
     }
 
-    # REVERSIBLE RESTORATION of power, hibernation, screen lock, and Windows Update services
-    Write-Heartbeat "Restoring original power plan, hibernation, screen lock, and Windows Update services..."
+    # REVERSIBLE RESTORATION of power, CPU max state, hibernation, screen lock, and Windows Update services
+    Write-Heartbeat "Restoring original power plan, CPU max state (100%), hibernation, screen lock, and Windows Update services..."
+    powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PROCESSOR PROCTHROTTLEMAX 100 2>$null
     if ($OrigPowerGuid) { powercfg /setactive $OrigPowerGuid 2>$null }
     if ($IsAdmin -and $OrigHibernateEnabled) { powercfg /hibernate on 2>$null }
     if ($null -ne $OrigScreenSaveActive) {
