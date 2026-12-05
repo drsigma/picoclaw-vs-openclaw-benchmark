@@ -76,7 +76,11 @@ def _picoclaw_binary_for_host() -> str | None:
     elif sys_name == "Linux":
         p = os.path.join(REPO_DIR, "benchmark", "picoclaw_orch_linux")
     else:
-        p = os.path.join(REPO_DIR, "benchmark", "picoclaw_orch")
+        arm64_p = os.path.join(REPO_DIR, "benchmark", "picoclaw_orch_darwin_arm64")
+        if sys_name == "Darwin" and platform.machine() == "arm64" and os.path.isfile(arm64_p):
+            p = arm64_p
+        else:
+            p = os.path.join(REPO_DIR, "benchmark", "picoclaw_orch")
     return p if os.path.isfile(p) else None
 
 

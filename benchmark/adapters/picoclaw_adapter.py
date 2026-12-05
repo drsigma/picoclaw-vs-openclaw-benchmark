@@ -7,6 +7,7 @@ Author / Autor: Rafael Paniccia Cassetta (UFABC)
 
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -32,7 +33,11 @@ class PicoClawAdapter(AgentOrchestratorAdapter):
             bin_name = "picoclaw_orch_linux"
             runtime_str = "Go (Native Linux ELF x86_64)"
         else:
-            bin_name = "picoclaw_orch"
+            darwin_arm64_path = os.path.join(repo_dir, "benchmark", "picoclaw_orch_darwin_arm64")
+            if sys.platform == "darwin" and platform.machine() == "arm64" and os.path.exists(darwin_arm64_path):
+                bin_name = "picoclaw_orch_darwin_arm64"
+            else:
+                bin_name = "picoclaw_orch"
             runtime_str = "Go 1.23.2 (Native Mach-O ARM64)"
         super().__init__(
             name="PicoClaw" if mode != "tool_rag" else "PicoClawToolRAG",
