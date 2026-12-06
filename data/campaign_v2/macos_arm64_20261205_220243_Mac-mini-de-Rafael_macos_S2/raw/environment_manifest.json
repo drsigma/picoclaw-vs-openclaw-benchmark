@@ -1,0 +1,74 @@
+{
+  "manifest_version": "2.0.0",
+  "session_id": "20261205_220243_Mac-mini-de-Rafael_macos_S2_macos_arm64",
+  "recorded_at_utc": "2026-12-06T06:25:34.245266+00:00",
+  "platform_system": "Darwin",
+  "platform_release": "25.6.0",
+  "platform_version": "Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:03 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8132",
+  "platform_machine": "arm64",
+  "system_product": {
+    "manufacturer": null,
+    "product_name": null
+  },
+  "cpu": {
+    "architecture": "arm64",
+    "processor": "arm",
+    "cpu_count_physical": 10,
+    "cpu_count_logical": 10,
+    "model_name": "Apple M4",
+    "detection_source": "darwin_sysctl"
+  },
+  "ram": {
+    "total_gb": 24.0,
+    "installed_physical_gb": null,
+    "installed_physical_kb": null,
+    "installed_detection_source": null,
+    "os_usable_gb": 24.0,
+    "available_gb": 18.95,
+    "percent_used": 21.0
+  },
+  "power_source": "AC_MAINS_OR_DESKTOP",
+  "cpu_governor": "default_or_managed",
+  "pmu_and_security": {
+    "perf_event_paranoid": null,
+    "pmu_status": "apple_smc_powermetrics_supported",
+    "rapl_status": "not_applicable (Apple Silicon UMA)",
+    "restriction_reason": null
+  },
+  "runtimes": {
+    "python": "3.12.15",
+    "go": "go version go1.23.2 darwin/arm64",
+    "node": "v26.12.1",
+    "bun": "1.4.4",
+    "llama_server": "unavailable_in_environment (binary not in PATH)",
+    "powershell": "unavailable_in_environment (binary not in PATH)"
+  },
+  "extra_metadata": {
+    "cross_platform_emulation": false,
+    "target_platform": "macos_arm64",
+    "host_platform": "Darwin_arm64",
+    "macos_inventory": {
+      "os_product": "macOS",
+      "os_version": "26.6.2",
+      "os_build": "25G83",
+      "uname_a": "Darwin Mac 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:03 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8132 arm64",
+      "architecture": "arm64",
+      "proc_translated": "0",
+      "model_name": "Mac mini",
+      "model_identifier": "Mac16,10",
+      "chip": "Apple M4",
+      "cpu_brand": "Apple M4",
+      "physical_cores": 10,
+      "logical_cores": 10,
+      "memory_bytes": 25769803776,
+      "memory_gb": 24.0,
+      "unified_memory_architecture": true,
+      "gpu_model": "Apple M4",
+      "gpu_cores": 10,
+      "metal_support": "Metal 4"
+    },
+    "invert_blocks": true,
+    "ngl": 99,
+    "picoclaw_binary": "/Users/rafael/.gemini/antigravity/scratch/picoclaw-vs-openclaw-benchmark/benchmark/picoclaw_orch_darwin_arm64"
+  }
+}

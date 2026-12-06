@@ -1,0 +1,91 @@
+{
+  "source_file": "tool_rag_mitigation_trials.jsonl",
+  "total_records": 660,
+  "measured_records": 600,
+  "cells": {
+    "openclaw_tool_rag": {
+      "W1": {
+        "n": 60,
+        "t_task_median_ms": 1793.652,
+        "t_task_iqr_ms": 1695.188,
+        "t_orch_median_ms": 19.676,
+        "t_neural_median_ms": 1773.961,
+        "energy_net_median_j": 28.115
+      },
+      "W2": {
+        "n": 60,
+        "t_task_median_ms": 1582.759,
+        "t_task_iqr_ms": 1720.599,
+        "t_orch_median_ms": 20.322,
+        "t_neural_median_ms": 1562.858,
+        "energy_net_median_j": 25.331
+      },
+      "W3": {
+        "n": 60,
+        "t_task_median_ms": 1854.526,
+        "t_task_iqr_ms": 2280.399,
+        "t_orch_median_ms": 34.923,
+        "t_neural_median_ms": 1819.081,
+        "energy_net_median_j": 28.919
+      },
+      "W4": {
+        "n": 60,
+        "t_task_median_ms": 18327.567,
+        "t_task_iqr_ms": 21111.311,
+        "t_orch_median_ms": 61.806,
+        "t_neural_median_ms": 18267.549,
+        "energy_net_median_j": 284.488
+      },
+      "W5": {
+        "n": 60,
+        "t_task_median_ms": 1920.608,
+        "t_task_iqr_ms": 2291.725,
+        "t_orch_median_ms": 19.965,
+        "t_neural_median_ms": 1900.85,
+        "energy_net_median_j": 31.513
+      }
+    },
+    "picoclaw_tool_rag": {
+      "W1": {
+        "n": 60,
+        "t_task_median_ms": 1776.852,
+        "t_task_iqr_ms": 1696.375,
+        "t_orch_median_ms": 2.0,
+        "t_neural_median_ms": 1774.818,
+        "energy_net_median_j": 26.945
+      },
+      "W2": {
+        "n": 60,
+        "t_task_median_ms": 1561.755,
+        "t_task_iqr_ms": 1734.203,
+        "t_orch_median_ms": 3.351,
+        "t_neural_median_ms": 1558.297,
+        "energy_net_median_j": 24.853
+      },
+      "W3": {
+        "n": 60,
+        "t_task_median_ms": 1828.967,
+        "t_task_iqr_ms": 2223.865,
+        "t_orch_median_ms": 31.008,
+        "t_neural_median_ms": 1798.138,
+        "energy_net_median_j": 29.673
+      },
+      "W4": {
+        "n": 60,
+        "t_task_median_ms": 18427.898,
+        "t_task_iqr_ms": 21547.057,
+        "t_orch_median_ms": 41.361,
+        "t_neural_median_ms": 18387.438,
+        "energy_net_median_j": 293.368
+      },
+      "W5": {
+        "n": 60,
+        "t_task_median_ms": 1845.63,
+        "t_task_iqr_ms": 1908.762,
+        "t_orch_median_ms": 2.24,
+        "t_neural_median_ms": 1843.401,
+        "energy_net_median_j": 29.362
+      }
+    }
+  }
+}

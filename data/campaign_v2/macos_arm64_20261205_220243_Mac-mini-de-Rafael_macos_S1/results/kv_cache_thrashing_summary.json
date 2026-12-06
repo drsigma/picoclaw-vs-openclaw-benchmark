@@ -1,0 +1,27 @@
+{
+  "source_file": "kv_cache_thrashing_trials.jsonl",
+  "total_records": 184,
+  "measured_records": 180,
+  "cells": {
+    "openclaw_full": {
+      "W2": {
+        "n": 90,
+        "t_task_median_ms": 18387.974,
+        "t_task_iqr_ms": 17507.736,
+        "t_orch_median_ms": 10.279,
+        "t_neural_median_ms": 18332.718,
+        "energy_net_median_j": 297.96
+      }
+    },
+    "openclaw_minimal": {
+      "W2": {
+        "n": 90,
+        "t_task_median_ms": 5279.509,
+        "t_task_iqr_ms": 4556.282,
+        "t_orch_median_ms": 5.576,
+        "t_neural_median_ms": 5220.247,
+        "energy_net_median_j": 83.531
+      }
+    }
+  }
+}

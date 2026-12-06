@@ -1,0 +1,15 @@
+{
+  "results/kv_cache_thrashing_summary.json": "f3f8f00f2e3f62006247da79ac489b1b98385f8bb6e8d911fafe0f78ec13a5a5",
+  "results/mcp_live_transport_ablation.json": "0fb32d67fb64119b993b457d15f5770c9c0f86ae10b53d82acc79f56ef0f577b",
+  "results/summary_statistics.json": "c2a5292182044bc70ec0df828d02e378959af5c52d823c1dd7e481b9c2d3ac06",
+  "results/tool_rag_mitigation_summary.json": "0c39e95a60afc245dc536850f6f867620a0ae2c7f5e5ab3f39293efdf832216d",
+  "results/warm_cache_summary.json": "cb05d48f83238321478f500da6d9c6be066555c581a856862bc23be9b3a94bbf",
+  "raw/environment_manifest.json": "c455ac5a4940d23da1edb239d8ccdb780a7dbbcb4d2f365bd13a84342c45924e",
+  "raw/hardware_metadata.json": "fe31a754fe21e39d3f61ab66abc5abc16e0bef84857cc021e75866ce0fad116b",
+  "raw/kv_cache_thrashing_trials.jsonl": "d8a91f3b7a11ef5fa922f4e06f90390b86e8cb30cf44b20df0174246f6753f21",
+  "raw/llama_server.log": "22dc4c3820a0bd211cd381df2f11cd982d22a39658282ba4036ccff636521fd7",
+  "raw/mcp_live_transport_trials.jsonl": "a9b97936f4c7ed35b4d1153d2693c32edc4e979312026ba4c75d8179abffd83a",
+  "raw/raw_trials.jsonl": "cbc13b947bf824c2649d8891e4e8f8c8d78f93c0a735c31c5b4bf9feec52b9a3",
+  "raw/tool_rag_mitigation_trials.jsonl": "3b6676dd6662012aa2a657f8fb574f6495b8d7c6fc058b1a23f877450bb4f7ce",
+  "raw/warm_cache_trials.jsonl": "15afe50374f0d32ac502958e94ef1fca73de3b235d525cdf907082dd4a4d1d95"
+}

@@ -1,0 +1,21 @@
+{
+  "source_file": "mcp_live_transport_trials.jsonl",
+  "measured_records": 270,
+  "transports": {
+    "in_process_dispatch": {
+      "n": 90,
+      "median_ipc_ms": 0.8211,
+      "iqr_ipc_ms": 0.0401
+    },
+    "mcp_http_sse_server": {
+      "n": 90,
+      "median_ipc_ms": 1.3711,
+      "iqr_ipc_ms": 0.09
+    },
+    "mcp_stdio_server": {
+      "n": 90,
+      "median_ipc_ms": 0.8396,
+      "iqr_ipc_ms": 0.0396
+    }
+  }
+}
