@@ -1,0 +1,67 @@
+% Windows Intel Graphics (iGPU Shared Memory / CPU AVX2) Empirical Summary
+\begin{table*}[t]
+\centering\small
+\caption{Windows 10 Intel HD Graphics 4600 Host (Core i7-4790K, Shared RAM, -ngl 0): Orchestration & W5 Quality}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Regime & WL & Arm & $T_{\text{task}}$ (ms) & $T_{\text{orch}}$ (ms) & Peak RSS (MB) & Cycles ($10^6$) & Cache Hit (\%) & W5 Score \\
+\midrule
+Cold & W1 & bun\_minimal & 54258.7 & 18.24 & 22.7 & 419.98 & 0.0\% & N/A \\
+Cold & W2 & bun\_minimal & 52883.0 & 18.46 & 23.8 & 427.68 & 0.0\% & N/A \\
+Cold & W3 & bun\_minimal & 60708.6 & 86.34 & 57.8 & 765.59 & 0.0\% & N/A \\
+Cold & W4 & bun\_minimal & 609133.8 & 149.16 & 27.1 & 1498.43 & 0.0\% & N/A \\
+Cold & W1 & neural\_baseline & 51965.8 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Cold & W2 & neural\_baseline & 51218.0 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Cold & W3 & neural\_baseline & 58061.6 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Cold & W4 & neural\_baseline & 589296.4 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Cold & W5 & neural\_baseline & 53276.0 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Cold & W1 & openclaw\_full & 228971.3 & 59.53 & 52.1 & 1350.06 & 0.0\% & N/A \\
+Cold & W2 & openclaw\_full & 223303.3 & 64.48 & 54.5 & 1366.06 & 0.0\% & N/A \\
+Cold & W3 & openclaw\_full & 236312.2 & 101.37 & 63.8 & 1609.15 & 0.0\% & N/A \\
+Cold & W4 & openclaw\_full & 2387403.2 & 332.74 & 54.6 & 3806.73 & 0.0\% & N/A \\
+Cold & W1 & openclaw\_minimal & 54365.8 & 48.44 & 52.0 & 1295.41 & 0.0\% & N/A \\
+Cold & W2 & openclaw\_minimal & 52893.7 & 55.08 & 54.6 & 1292.58 & 0.0\% & N/A \\
+Cold & W3 & openclaw\_minimal & 59969.6 & 106.26 & 62.1 & 1547.35 & 0.0\% & N/A \\
+Cold & W4 & openclaw\_minimal & 609747.1 & 203.45 & 54.6 & 2691.16 & 0.0\% & N/A \\
+Cold & W5 & openclaw\_minimal & 61870.6 & 50.89 & 52.0 & 1283.54 & 0.0\% & N/A \\
+Cold & W1 & picoclaw & 54295.9 & 8.14 & 7.4 & 70.13 & 0.0\% & N/A \\
+Cold & W2 & picoclaw & 53068.1 & 11.55 & 8.3 & 75.64 & 0.0\% & N/A \\
+Cold & W3 & picoclaw & 60191.6 & 131.67 & 50.2 & 327.07 & 0.0\% & N/A \\
+Cold & W4 & picoclaw & 595827.7 & 135.41 & 12.0 & 426.51 & 0.0\% & N/A \\
+Cold & W5 & picoclaw & 62957.5 & 1278.54 & 7.4 & 70.95 & 0.0\% & N/A \\
+Cold & W1 & python\_native & 54523.5 & 115.68 & 34.4 & 36.23 & 0.0\% & N/A \\
+Cold & W2 & python\_native & 54039.5 & 40.77 & 34.5 & 35.77 & 0.0\% & N/A \\
+Cold & W3 & python\_native & 60172.0 & 66.49 & 57.9 & 36.17 & 0.0\% & N/A \\
+Cold & W4 & python\_native & 610617.5 & 268.98 & 34.6 & 38.07 & 0.0\% & N/A \\
+Cold & W5 & python\_native & 31442.7 & 152.92 & 62.6 & 36.57 & 0.0\% & 3.0 \\
+Warm & W1 & bun\_minimal & 6999.2 & 12.67 & 22.9 & 238.60 & 100.0\% & N/A \\
+Warm & W2 & bun\_minimal & 5045.3 & 18.89 & 24.1 & 232.81 & 100.0\% & N/A \\
+Warm & W3 & bun\_minimal & 5335.2 & 47.05 & 57.7 & 441.91 & 100.0\% & N/A \\
+Warm & W4 & bun\_minimal & 96664.1 & 123.48 & 27.7 & 1003.64 & 0.0\% & N/A \\
+Warm & W1 & neural\_baseline & 6597.2 & 0.00 & 0.0 & N/A & 100.0\% & N/A \\
+Warm & W2 & neural\_baseline & 4734.8 & 0.00 & 0.0 & N/A & 100.0\% & N/A \\
+Warm & W3 & neural\_baseline & 4995.9 & 0.00 & 0.0 & N/A & 100.0\% & N/A \\
+Warm & W4 & neural\_baseline & 91970.0 & 0.00 & 0.0 & N/A & 0.0\% & N/A \\
+Warm & W5 & neural\_baseline & 5224.1 & 0.00 & 0.0 & N/A & 100.0\% & N/A \\
+Warm & W1 & openclaw\_full & 17273.1 & 59.70 & 53.5 & 1267.63 & 100.0\% & N/A \\
+Warm & W2 & openclaw\_full & 12027.0 & 65.40 & 56.0 & 1270.55 & 100.0\% & N/A \\
+Warm & W3 & openclaw\_full & 15774.8 & 102.46 & 69.3 & 1462.87 & 100.0\% & N/A \\
+Warm & W4 & openclaw\_full & 245451.5 & 329.99 & 56.0 & 2410.81 & 0.0\% & N/A \\
+Warm & W1 & openclaw\_minimal & 7087.6 & 49.00 & 53.5 & 1166.69 & 100.0\% & N/A \\
+Warm & W2 & openclaw\_minimal & 5020.3 & 53.89 & 56.0 & 1139.09 & 100.0\% & N/A \\
+Warm & W3 & openclaw\_minimal & 5479.5 & 93.67 & 69.3 & 1372.43 & 100.0\% & N/A \\
+Warm & W4 & openclaw\_minimal & 96112.4 & 202.52 & 56.0 & 2422.30 & 0.0\% & N/A \\
+Warm & W5 & openclaw\_minimal & 6638.9 & 48.56 & 50.8 & 1091.68 & 100.0\% & N/A \\
+Warm & W1 & picoclaw & 6999.1 & 7.77 & 7.4 & 72.94 & 100.0\% & N/A \\
+Warm & W2 & picoclaw & 4975.1 & 11.07 & 8.3 & 78.39 & 100.0\% & N/A \\
+Warm & W3 & picoclaw & 5400.8 & 61.39 & 50.1 & 294.92 & 100.0\% & N/A \\
+Warm & W4 & picoclaw & 91020.4 & 128.93 & 12.4 & 408.89 & 0.0\% & N/A \\
+Warm & W5 & picoclaw & 6536.2 & 8.42 & 7.4 & 68.69 & 100.0\% & N/A \\
+Warm & W1 & python\_native & 7007.5 & 29.49 & 34.5 & 37.08 & 100.0\% & N/A \\
+Warm & W2 & python\_native & 5039.5 & 35.80 & 34.5 & 36.27 & 100.0\% & N/A \\
+Warm & W3 & python\_native & 5281.5 & 55.50 & 57.8 & 36.75 & 100.0\% & N/A \\
+Warm & W4 & python\_native & 96726.5 & 179.79 & 34.5 & 35.03 & 0.0\% & N/A \\
+Warm & W5 & python\_native & 3736.1 & 66.40 & 62.6 & 35.19 & 100.0\% & 3.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
